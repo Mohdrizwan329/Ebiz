@@ -46,16 +46,22 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	 <!-- Permissions -->
-    <key>NSContactsUsageDescription</key>
-    <string>This app needs access to contacts.</string>
+	<key>NSContactsUsageDescription</key>
+    <string>Reason we need access to the contact list</string>
+	<key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>sms</string>
+        <string>tel</string>
+    </array>
+    <!-- <key>NSContactsUsageDescription</key>  
+    <string>This app requires contacts access to function properly.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>This app needs access to your photo library.</string>
 
     <key>NSCameraUsageDescription</key>
-    <string>This app uses the camera.</string>
+    <string>This app needs access to your camera.</string>
 
     <key>NSMicrophoneUsageDescription</key>
-    <string>This app uses the microphone.</string>
-
-    <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>Need access to save your card image</string>
+    <string>This app needs access to your microphone.</string> -->
 </dict>
 </plist>

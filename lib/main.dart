@@ -1,10 +1,11 @@
-import 'package:ebiz/presentation/screens/auth_binding.dart';
+import 'package:ebiz/data/repositories/auth_binding.dart';
 import 'package:ebiz/routes/app_pages.dart';
 import 'package:ebiz/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(MyApp());
 }
 
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'eBiz Auth',
+      title: 'EBiz',
       debugShowCheckedModeBanner: false,
       initialBinding: AuthBinding(), // Bind dependencies at startup
       initialRoute: AppRoutes.splash, // Set your first screen

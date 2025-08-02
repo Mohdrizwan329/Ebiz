@@ -1,5 +1,5 @@
-import 'package:ebiz/core/const_colors.dart';
-import 'package:ebiz/core/const_style.dart';
+import 'package:ebiz/core/themes/const_colors.dart';
+import 'package:ebiz/core/utils/const_style.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextFormField extends StatelessWidget {
@@ -9,6 +9,7 @@ class CustomTextFormField extends StatelessWidget {
   final bool obscureText;
   final VoidCallback? toggleVisibility;
   final bool showSuffixIcon;
+  final TextInputType keyboardType;
 
   const CustomTextFormField({
     Key? key,
@@ -18,17 +19,20 @@ class CustomTextFormField extends StatelessWidget {
     this.obscureText = false,
     this.toggleVisibility,
     this.showSuffixIcon = false,
+    required this.keyboardType,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      keyboardType: keyboardType,
       controller: controller,
       obscureText: obscureText,
       validator: validator,
       decoration: InputDecoration(
+        suffixIconColor: ConstColors.textColor,
         hintText: hintText,
-        hintStyle: ConstStyle.smallText,
+        hintStyle: ConstStyle.textfieldTextColor,
         suffixIcon: showSuffixIcon
             ? IconButton(
                 icon: Icon(
@@ -39,6 +43,13 @@ class CustomTextFormField extends StatelessWidget {
                 onPressed: toggleVisibility,
               )
             : null,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: const BorderSide(
+            color: ConstColors.textFieldBorderColor,
+            width: 1,
+          ),
+        ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.0),
           borderSide: const BorderSide(
@@ -46,12 +57,13 @@ class CustomTextFormField extends StatelessWidget {
             width: 1,
           ),
         ),
-        enabledBorder: OutlineInputBorder(
+        errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.0),
-          borderSide: const BorderSide(
-            color: ConstColors.textFieldBorderColor,
-            width: 1,
-          ),
+          borderSide: const BorderSide(color: Colors.red, width: 1.5),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: const BorderSide(color: Colors.red, width: 1.5),
         ),
       ),
     );

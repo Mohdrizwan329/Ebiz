@@ -1,5 +1,5 @@
-import 'package:ebiz/core/const_colors.dart';
-import 'package:ebiz/core/const_style.dart';
+import 'package:ebiz/core/themes/const_colors.dart';
+import 'package:ebiz/core/utils/const_style.dart';
 import 'package:flutter/material.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 
@@ -30,7 +30,7 @@ class CustomDropdownFormField extends StatelessWidget {
         fillColor: ConstColors.textColorWhit,
         hintText: hintText,
         hintStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 1, vertical: 1),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.0),
@@ -48,8 +48,8 @@ class CustomDropdownFormField extends StatelessWidget {
         ),
       ),
       buttonStyleData: const ButtonStyleData(
-        padding: EdgeInsets.symmetric(horizontal: 6),
-        height: 50,
+        padding: EdgeInsets.only(right: 5),
+        height: 47,
       ),
       dropdownStyleData: DropdownStyleData(
         decoration: BoxDecoration(

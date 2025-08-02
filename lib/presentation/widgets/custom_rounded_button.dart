@@ -1,5 +1,5 @@
-import 'package:ebiz/core/const_colors.dart';
-import 'package:ebiz/core/const_style.dart';
+import 'package:ebiz/core/themes/const_colors.dart';
+import 'package:ebiz/core/utils/const_style.dart';
 import 'package:flutter/material.dart';
 import 'package:rounded_loading_button_plus/rounded_loading_button.dart';
 
